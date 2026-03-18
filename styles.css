@@ -305,10 +305,22 @@ body {
     transition: 0.3s ease;
 }
 
-div {
-    min-width: 280px;
-    max-width: 1400px;
-    margin: auto;
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .header-container h1 {
+    font-size: 24px;
+    margin: 10px 0;
+  }
+
+  .header-container img {
+    max-height: 80px;
+  }
 }
+
 
 
