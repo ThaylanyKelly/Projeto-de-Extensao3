@@ -2,6 +2,10 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
+
+<!-- ESSENCIAL PARA RESPONSIVIDADE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Login</title>
 
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
@@ -9,19 +13,29 @@
 <style>
 
 body{
-height:100vh;
+min-height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
 background:#f2f2f2;
+margin:0;
+padding:10px; /* evita colar nas bordas no celular */
 }
 
 .login-box{
-width:350px;
+width:100%;
+max-width:350px; /* melhora no celular */
 background:white;
 padding:30px;
 border-radius:10px;
 box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+/* melhora no celular */
+@media (max-width: 480px){
+.login-box{
+padding:20px;
+}
 }
 
 </style>
@@ -41,9 +55,10 @@ box-shadow:0px 0px 10px rgba(0,0,0,0.2);
 
 <br>
 
+<div class="d-flex justify-content-between flex-wrap">
 <a href="cadastro.html">Criar conta</a>
-
-<a href="alterar.html">Alterar usuário ou senha</a>
+<a href="alterar.html">Alterar dados</a>
+</div>
 
 </div>
 
