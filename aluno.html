@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<link rel="shortcut icon" href="./icone/icone2.png" type="image/x-icon">
+<title>Portal do Aluno</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+
+/* MENU LATERAL */
+
+body{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:250px;
+background:#f8f9fa;
+padding:20px;
+border-right:1px solid #ddd;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+text-decoration:none;
+color:#333;
+margin-bottom:10px;
+}
+
+.sidebar a:hover{
+background:#007bff;
+color:white;
+}
+
+/* Controle de Presença */
+.sidebar a:nth-of-type(1){
+background: linear-gradient(45deg, #034AA6, #0b5ac0);
+color: white;
+font-weight: bold;
+}
+
+/* Registro de Notas */
+.sidebar a:nth-of-type(2){
+background: linear-gradient(45deg,  #026447, #0d855f);
+color: white;
+font-weight: bold;
+}
+
+/* Efeito ao passar o mouse */
+.sidebar a:hover{
+transform: scale(1.05);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+flex:1;
+padding:30px;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+text-decoration:none;
+color:#333;
+margin-bottom:10px;
+border-radius:10px; /* 👈 bordas arredondadas */
+}
+
+.btn-voltar{
+background: linear-gradient(45deg, #a81653, #c71b63);
+color: white;
+border: none;
+padding: 10px 15px;
+border-radius: 10px;
+font-weight: bold;
+transition: 0.3s;
+}
+
+.btn-voltar:hover{
+transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="sidebar">
+
+<h4>Portal do Aluno</h4>
+
+<a href="#" onclick="mostrarSecao('presenca')">Controle de Presença</a>
+<a href="#" onclick="mostrarSecao('notas')">Registro de Notas</a>
+
+<button class="btn-voltar" onclick="voltarInicio()">
+Voltar para Página Inicial
+</button>
+</div>
+
+<div class="conteudo">
+
+<h2>Bem-vindo ao Portal do Aluno</h2>
+
+<div id="presenca" style="display:none">
+
+<h3>Controle de Presença</h3>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Data</th>
+<th>Aluno</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="tabelaAluno"></tbody>
+
+</table>
+
+</div>
+
+<div id="notas" style="display:none">
+
+<h3>Registro de Notas</h3>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Matéria</th>
+<th>Nota</th>
+</tr>
+</thead>
+
+<tbody id="tabelaNotasAluno"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+/* pegar o aluno que fez login */
+let usuarioLogado = localStorage.getItem("usuarioLogado")
+
+/* TROCAR SEÇÕES DO MENU */
+function mostrarSecao(secao){
+
+document.getElementById("presenca").style.display="none"
+document.getElementById("notas").style.display="none"
+
+document.getElementById(secao).style.display="block"
+
+}
+
+/* CARREGAR DADOS SALVOS */
+
+window.onload = function(){
+
+/* PRESENÇA */
+
+let presenca = localStorage.getItem("tabelaPresencaSalva")
+
+if(presenca){
+
+let linhas = presenca.split("</tr>")
+let resultado = ""
+
+for(let i=0;i<linhas.length;i++){
+
+if(linhas[i].includes(usuarioLogado)){
+resultado += linhas[i] + "</tr>"
+}
+
+}
+
+document.getElementById("tabelaAluno").innerHTML = resultado
+
+}
+
+/* NOTAS */
+
+let notas = localStorage.getItem("tabelaNotasSalvas")
+
+if(notas){
+
+let linhasNotas = notas.split("</tr>")
+let resultadoNotas = ""
+
+for(let i=0;i<linhasNotas.length;i++){
+
+if(linhasNotas[i].includes(usuarioLogado)){
+resultadoNotas += linhasNotas[i] + "</tr>"
+}
+
+}
+
+document.getElementById("tabelaNotasAluno").innerHTML = resultadoNotas
+
+}
+
+}
+
+function voltarInicio(){
+window.location.href = "index.html"
+}
+
+</script>
+
+</div>
+</body>
+</html>

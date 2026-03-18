@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Alterar Usuário ou Senha</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f2f2f2;
+}
+
+.box{
+width:350px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h3 class="text-center mb-4">Alterar Dados</h3>
+
+<input type="text" id="usuarioAntigo" class="form-control mb-3" placeholder="Usuário atual">
+
+<input type="text" id="novoUsuario" class="form-control mb-3" placeholder="Novo usuário">
+
+<input type="password" id="novaSenha" class="form-control mb-3" placeholder="Nova senha">
+
+<button class="btn btn-warning btn-block" onclick="alterar()">Salvar Alterações</button>
+
+<br>
+
+<a href="login.html">Voltar para login</a>
+
+</div>
+
+<script>
+
+function alterar(){
+
+let usuarioAntigo = document.getElementById("usuarioAntigo").value
+let novoUsuario = document.getElementById("novoUsuario").value
+let novaSenha = document.getElementById("novaSenha").value
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+for(let i=0;i<usuarios.length;i++){
+
+if(usuarios[i].usuario == usuarioAntigo){
+
+if(novoUsuario != ""){
+usuarios[i].usuario = novoUsuario
+}
+
+if(novaSenha != ""){
+usuarios[i].senha = novaSenha
+}
+
+localStorage.setItem("usuarios", JSON.stringify(usuarios))
+
+alert("Dados alterados com sucesso!")
+
+window.location.href = "login.html"
+
+return
+}
+
+}
+
+alert("Usuário não encontrado")
+
+}
+
+</script>
+
+</body>
+</html>

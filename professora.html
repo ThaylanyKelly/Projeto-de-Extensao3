@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<link rel="shortcut icon" href="./icone/icone2.png" type="image/x-icon">
+<title>Painel da Professora</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<style>
+
+body{
+display:flex;
+min-height:100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar{
+width:250px;
+background:#f8f9fa;
+padding:20px;
+border-right:1px solid #ddd;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+text-decoration:none;
+color:#333;
+margin-bottom:10px;
+border-radius:5px;
+}
+
+.sidebar a:hover{
+background:#007bff;
+color:white;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+text-decoration:none;
+color:white;
+margin-bottom:10px;
+border-radius:5px;
+font-weight:bold;
+transition:0.3s;
+}
+
+/* Cadastro de Alunos */
+.sidebar a:nth-of-type(1){
+background: linear-gradient(45deg, #BF0413, #cf1424);
+}
+
+/* Controle de Presença */
+.sidebar a:nth-of-type(2){
+background: linear-gradient(45deg, #034AA6, #0b5ac0);
+}
+
+/* Registro de Notas */
+.sidebar a:nth-of-type(3){
+background: linear-gradient(45deg, #026447, #0d855f);
+}
+
+/* Efeito ao passar o mouse */
+.sidebar a:hover{
+transform: scale(1.05);
+}
+
+/* CONTEÚDO */
+
+.conteudo{
+flex:1;
+padding:30px;
+}
+
+.btn-voltar{
+background: linear-gradient(45deg, #a81653, #c71b63);
+color: white;
+border: none;
+padding: 10px 15px;
+border-radius: 10px;
+font-weight: bold;
+transition: 0.3s;
+}
+
+.btn-voltar:hover{
+transform: scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="sidebar">
+
+<h4>Portal Professora</h4>
+
+<a href="#" onclick="mostrarSecao('cadastro')">Cadastro de Alunos</a>
+
+<a href="#" onclick="mostrarSecao('presenca')">Controle de Presença</a>
+
+<a href="#" onclick="mostrarSecao('notas')">Registro de Notas</a>
+
+<button class="btn-voltar" onclick="voltarInicio()">
+Voltar para Página Inicial
+</button>
+
+</div>
+
+<div class="conteudo">
+
+<h2>Bem-vinda Professora</h2>
+
+<div id="cadastro" class="secao">
+
+<h3>Cadastro de Alunos</h3>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Nome</th>
+<th>Idade</th>
+<th>Série</th>
+</tr>
+</thead>
+
+<tbody id="tabelaAlunos"></tbody>
+
+</table>
+
+<input type="text" id="nomeAluno" placeholder="Nome">
+<input type="number" id="idadeAluno" placeholder="Idade">
+<input type="text" id="serieAluno" placeholder="Série">
+
+<button onclick="cadastrarAluno()" class="btn btn-primary">Cadastrar</button>
+
+</div>
+
+<div id="presenca" class="secao" style="display:none">
+
+<h3>Controle de Presença</h3>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Presença</th>
+</tr>
+</thead>
+
+<label><strong>Data da Aula:</strong></label>
+<input type="date" id="dataPresenca" class="form-control" style="width:200px; margin-bottom:15px;">
+
+<tbody id="tabelaPresenca"></tbody>
+
+</table>
+
+<button class="btn btn-primary" onclick="salvarPresenca()">Salvar Presença</button>
+
+<h4>Presenças Salvas</h4>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Data</th>
+<th>Aluno</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="resultadoPresenca"></tbody>
+
+</table>
+
+</div>
+
+
+<div id="notas" class="secao" style="display:none">
+
+<h3>Registro de Notas</h3>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Matéria</th>
+<th>Nota</th>
+</tr>
+</thead>
+
+<tbody id="tabelaNotas"></tbody>
+
+</table>
+
+<button class="btn btn-primary" onclick="salvarNotas()">Salvar Notas</button>
+
+<h4>Notas Salvas</h4>
+
+<table class="table table-bordered">
+
+<thead>
+<tr>
+<th>Aluno</th>
+<th>Matéria</th>
+<th>Nota</th>
+</tr>
+</thead>
+
+<tbody id="resultadoNotas"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+/* MOSTRAR SEÇÕES DO MENU */
+
+function mostrarSecao(secao){
+
+document.getElementById("cadastro").style.display = "none";
+document.getElementById("presenca").style.display = "none";
+document.getElementById("notas").style.display = "none";
+
+document.getElementById(secao).style.display = "block";
+
+}
+
+
+/* CADASTRAR ALUNO */
+
+function cadastrarAluno(){
+
+let nome = document.getElementById("nomeAluno").value;
+let idade = document.getElementById("idadeAluno").value;
+let serie = document.getElementById("serieAluno").value;
+
+if(nome == "" || idade == "" || serie == ""){
+alert("Preencha todos os campos");
+return;
+}
+
+/* TABELA CADASTRO */
+
+let tabela = document.getElementById("tabelaAlunos");
+
+let linha = tabela.insertRow();
+
+linha.insertCell(0).innerHTML = nome;
+linha.insertCell(1).innerHTML = idade;
+linha.insertCell(2).innerHTML = serie;
+
+
+/* TABELA PRESENÇA */
+
+let tabelaPresenca = document.getElementById("tabelaPresenca");
+
+let linhaPresenca = tabelaPresenca.insertRow();
+
+linhaPresenca.insertCell(0).innerHTML = nome;
+
+linhaPresenca.insertCell(1).innerHTML = `
+<button class="btn btn-success btn-sm" onclick="marcarPresenca(this,'Presente')">Presente</button>
+<button class="btn btn-danger btn-sm" onclick="marcarPresenca(this,'Faltou')">Falta</button>
+<span class="status ml-2"></span>
+`;
+
+
+/* TABELA NOTAS */
+
+let tabelaNotas = document.getElementById("tabelaNotas");
+
+let linhaNotas = tabelaNotas.insertRow();
+
+linhaNotas.insertCell(0).innerHTML = nome;
+
+linhaNotas.insertCell(1).innerHTML = `
+<select class="form-control">
+<option>Português</option>
+<option>Matemática</option>
+<option>Ciências</option>
+<option>História</option>
+<option>Geografia</option>
+</select>
+`;
+
+linhaNotas.insertCell(2).innerHTML =
+"<input type='number' class='form-control' style='width:90px'>";
+
+}
+
+
+/* MARCAR PRESENÇA */
+
+function marcarPresenca(botao, status){
+
+let celula = botao.parentElement;
+
+celula.querySelector(".status").innerHTML = status;
+
+}
+
+
+/* SALVAR PRESENÇA */
+
+function salvarPresenca(){
+
+let data = document.getElementById("dataPresenca").value
+
+if(data == ""){
+alert("Escolha a data da aula")
+return
+}
+
+let partes = data.split("-")
+let dataFormatada = partes[2] + "-" + partes[1] + "-" + partes[0]
+
+let tabela = document.getElementById("tabelaPresenca")
+let resultado = document.getElementById("resultadoPresenca")
+
+resultado.innerHTML = ""
+
+for(let i = 0; i < tabela.rows.length; i++){
+
+let nome = tabela.rows[i].cells[0].innerText
+let status = tabela.rows[i].cells[1].querySelector(".status").innerText
+
+let linha = resultado.insertRow()
+
+linha.insertCell(0).innerHTML = dataFormatada
+linha.insertCell(1).innerHTML = nome
+linha.insertCell(2).innerHTML = status
+
+}
+
+/* SALVAR NO NAVEGADOR */
+
+localStorage.setItem("tabelaPresencaSalva", resultado.innerHTML)
+
+alert("Presença salva!")
+
+}
+
+/* CONVERTER DATA */
+
+let partes = data.split("-")
+
+let dataFormatada = partes[2] + "-" + partes[1] + "-" + partes[0]
+
+
+let tabela = document.getElementById("tabelaPresenca")
+let resultado = document.getElementById("resultadoPresenca")
+
+resultado.innerHTML = ""
+
+for(let i = 0; i < tabela.rows.length; i++){
+
+let nome = tabela.rows[i].cells[0].innerText
+let status = tabela.rows[i].cells[1].querySelector(".status").innerText
+
+let linha = resultado.insertRow()
+
+linha.insertCell(0).innerHTML = dataFormatada
+linha.insertCell(1).innerHTML = nome
+linha.insertCell(2).innerHTML = status
+
+}
+
+
+
+
+/* SALVAR NOTAS */
+
+function salvarNotas(){
+
+let tabela = document.getElementById("tabelaNotas")
+let resultado = document.getElementById("resultadoNotas")
+
+resultado.innerHTML = ""
+
+for(let i = 0; i < tabela.rows.length; i++){
+
+let nome = tabela.rows[i].cells[0].innerText
+
+let materia = tabela.rows[i].cells[1].querySelector("select").value
+
+let nota = tabela.rows[i].cells[2].querySelector("input").value
+
+let linha = resultado.insertRow()
+
+linha.insertCell(0).innerHTML = nome
+linha.insertCell(1).innerHTML = materia
+linha.insertCell(2).innerHTML = nota
+
+}
+
+/* SALVAR TABELA */
+
+localStorage.setItem("tabelaNotasSalvas", resultado.innerHTML)
+
+alert("Notas salvas!")
+
+}
+
+function voltarInicio(){
+window.location.href = "index.html"
+}
+
+</script>
