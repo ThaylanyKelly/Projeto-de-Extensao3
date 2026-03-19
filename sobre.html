@@ -26,7 +26,7 @@
             <!-- Logo Reforço Escolar com ícones abaixo -->
             <div class="d-flex flex-column align-items-center">
                 <!-- Logo -->
-                <img src="./imagens/logo 01.png" alt="Logo Espaço Vida" class="img-fluid mb-1" style="max-height: 120px; margin-left: 10px;">
+                <img src="./imagens/logo 02.png" alt="Logo Espaço Vida" class="img-fluid mb-1" style="max-height: 120px; margin-left: 10px;">
             <!-- Ícones sociais abaixo -->
             <div class="d-flex justify-content-center mt-2">
                 <a href="https://www.instagram.com/eliene.silva.56211?igsh=dzM1bjM5Zno3cXBr" target="_blank">
@@ -45,20 +45,44 @@
         </div>
     </header>
 
-    <!-- Barra de navegação -->
     <nav class="navbar navbar-expand-lg navbar-light">
-        <a class="navbar-brand menu-item menu-home" href="./index.html">Página Inicial</a>
-        <a class="navbar-brand menu-item menu-sobre" href="./sobre.html">Sobre Nós</a>
-        <a class="navbar-brand menu-item menu-niveis" href="./niveis.html">Níveis de Ensino</a>
-        <a class="navbar-brand menu-aluno" href="./login.html">Portal do Aluno</a>
-        <a class="navbar-brand menu-professora" href="./login.html">Portal da Professora</a>
-        <a class="navbar-brand menu-item menu-avisos" href="./avisos.html">Avisos</a>
-        <form class="search-box ml-auto">
-            <input type="text" placeholder="Pesquisar...">
-            <button type="submit">
-                <i class="bi bi-search"></i>
-            </button>
-        </form>
+    
+        <!-- Botão do menu (hambúrguer) -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menuMobile">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Conteúdo do menu -->
+        <div class="collapse navbar-collapse" id="menuMobile">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link menu-home" href="./index.html">Página Inicial</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-sobre" href="./sobre.html">Sobre Nós</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-niveis" href="./niveis.html">Níveis de Ensino</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-aluno" href="./login.html">Portal do Aluno</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-professora" href="./login.html">Portal da Professora</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link menu-avisos" href="./avisos.html">Avisos</a>
+                </li>
+            </ul>
+
+            <!-- Pesquisa -->
+            <form class="search-box">
+                <input type="text" placeholder="Pesquisar...">
+                <button type="submit">
+                    <i class="bi bi-search"></i>
+                    </button>
+            </form>
+        </div>
     </nav>
 
     <!-- Conteúdo principal -->
@@ -112,7 +136,7 @@
             </div>
         </div>
     </footer>
-    
+
     <!-- Scripts do Bootstrap e JavaScript -->
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>

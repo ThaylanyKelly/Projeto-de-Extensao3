@@ -322,6 +322,33 @@ body {
   }
 }
 
+@media (min-width: 992px) {
+    .navbar {
+        padding: 20px 30px;
+    }
+}
+
+/* Espaçamento no menu mobile */
+@media (max-width: 991px) {
+    .navbar-nav {
+        margin-top: 15px;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 10px 0; /* espaço vertical no celular */
+    }
+
+    .navbar-nav .nav-link {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+}
+
+
+
 
 
 
